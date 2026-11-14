@@ -50,7 +50,7 @@ jobs:
           git config --global user.name "GitHub Actions Bot"
           git config --global user.email "actions@github.com"
           
-          git add src/data/*.json
+          git add src/data/*.json backend/data/market_data_cache.json backend/results/*.json
           
           if git diff --staged --quiet; then
             echo "No data changes detected. Skipping push."
