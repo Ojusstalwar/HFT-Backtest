@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Panel, Pill } from "./primitives";
 import { cn } from "@/lib/utils";
@@ -21,41 +21,16 @@ const inr = (n: number, d = 2) =>
 
 export function BasketTable({ basket }: { basket: DeskSnapshot["basket"] }) {
   const [sort, setSort] = useState<{ key: Key; dir: "asc" | "desc" }>({ key: "weight", dir: "desc" });
-  const [liveSpots, setLiveSpots] = useState<Record<string, number>>({});
-
-  useEffect(() => {
-    // Poll the serverless API every 2 seconds for live market quotes
-    const fetchSpots = async () => {
-      try {
-        const res = await fetch("/api/live-spots");
-        if (res.ok) {
-          const data = await res.json();
-          if (data.spots) setLiveSpots(data.spots);
-        }
-      } catch (e) {
-        // ignore network errors in polling
-      }
-    };
-    fetchSpots();
-    const timer = setInterval(fetchSpots, 2000);
-    return () => clearInterval(timer);
-  }, []);
 
   const rows = useMemo(() => {
-    // Merge live spots into the basket
-    const mergedBasket = basket.map(r => ({
-      ...r,
-      spot: liveSpots[r.symbol] ?? r.spot
-    }));
-
-    const sorted = [...mergedBasket].sort((a, b) => {
+    const sorted = [...basket].sort((a, b) => {
       const av = a[sort.key];
       const bv = b[sort.key];
       if (typeof av === "number" && typeof bv === "number") return av - bv;
       return String(av).localeCompare(String(bv));
     });
     return sort.dir === "desc" ? sorted.reverse() : sorted;
-  }, [sort, basket, liveSpots]);
+  }, [sort, basket]);
 
   const maxWeight = Math.max(...basket.map((r) => r.weight));
 
@@ -98,10 +73,7 @@ export function BasketTable({ basket }: { basket: DeskSnapshot["basket"] }) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => {
-              // Highlight the row if the spot price changed recently
-              const isLive = liveSpots[r.symbol] !== undefined;
-              return (
+            {rows.map((r) => (
                 <tr key={r.symbol} className="border-t border-border/70 transition-colors hover:bg-surface-2/50">
                   <td className="px-3 py-2.5 font-medium tracking-tight">{r.symbol}</td>
                   <td className="px-3 py-2.5 text-right">
@@ -113,7 +85,7 @@ export function BasketTable({ basket }: { basket: DeskSnapshot["basket"] }) {
                       />
                     </span>
                   </td>
-                  <td className={cn("num px-3 py-2.5 text-right transition-colors duration-500", isLive ? "text-bull font-bold" : "")}>
+                  <td className="num px-3 py-2.5 text-right">
                     {inr(r.spot)}
                   </td>
                   <td className="num px-3 py-2.5 text-right">{r.iv.toFixed(1)}%</td>
@@ -121,8 +93,7 @@ export function BasketTable({ basket }: { basket: DeskSnapshot["basket"] }) {
                   <td className="num px-3 py-2.5 text-right">{inr(r.sizing, 0)}</td>
                   <td className="num px-3 py-2.5 text-right text-primary">{r.lots}</td>
                 </tr>
-              );
-            })}
+              ))}
           </tbody>
         </table>
       </div>

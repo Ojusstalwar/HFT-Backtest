@@ -5,6 +5,13 @@ on:
     # Runs at 10:15 UTC (3:45 PM IST) Monday-Friday, right after NSE/BSE market close
     - cron: '15 10 * * 1-5'
   workflow_dispatch: # Allows manual trigger from GitHub UI
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**/*.py'
+      - 'backend/requirements.txt'
+      - '.github/workflows/daily-update.yml'
 
 permissions:
   contents: write
