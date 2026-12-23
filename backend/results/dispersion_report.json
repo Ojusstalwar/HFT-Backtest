@@ -23,11 +23,11 @@
     ]
   },
   "summary": {
-    "total_pnl_unfiltered": -3.064965,
-    "total_pnl_gex_filtered": -3.064965,
+    "total_pnl_unfiltered": -3.0653,
+    "total_pnl_gex_filtered": -3.0653,
     "gex_filter_improvement_pct": 0.0,
-    "avg_implied_correlation": 0.1033,
-    "avg_realized_correlation": 0.2792,
+    "avg_implied_correlation": 0.1032,
+    "avg_realized_correlation": 0.2791,
     "avg_correlation_spread": -0.1759,
     "correlation_spread_std": 0.1501,
     "winning_days_of_active": "8/71",
@@ -40,19 +40,19 @@
     },
     "active_days": 71,
     "inactive_days": 0,
-    "avg_gex_when_active": -190801.86
+    "avg_gex_when_active": -190811.32
   },
   "basket_sizing_snapshot": {
-    "index_iv": 0.1387,
+    "index_iv": 0.138,
     "constituent_ivs": {
       "RELIANCE": 0.1939,
-      "HDFCBANK": 0.1906,
+      "HDFCBANK": 0.1904,
       "ICICIBANK": 0.2958,
-      "SBIN": 0.2794,
+      "SBIN": 0.2813,
       "TCS": 0.3647,
-      "INFY": 0.3738
+      "INFY": 0.375
     },
-    "implied_correlation": 0.1334,
+    "implied_correlation": 0.1293,
     "target_vega_notional": 50000,
     "basket": [
       {
@@ -69,7 +69,7 @@
         "target_vega": 9148.26,
         "vega_per_lot": 1045.0,
         "lots_to_buy": 9,
-        "spot": 864.7
+        "spot": 865.0
       },
       {
         "ticker": "ICICIBANK",
@@ -77,7 +77,7 @@
         "target_vega": 8201.89,
         "vega_per_lot": 980.0,
         "lots_to_buy": 8,
-        "spot": 1620.0
+        "spot": 1632.1
       },
       {
         "ticker": "SBIN",
@@ -85,7 +85,7 @@
         "target_vega": 7728.71,
         "vega_per_lot": 1500.0,
         "lots_to_buy": 5,
-        "spot": 1086.2
+        "spot": 1091.8
       },
       {
         "ticker": "TCS",
@@ -93,7 +93,7 @@
         "target_vega": 6782.33,
         "vega_per_lot": 665.0,
         "lots_to_buy": 10,
-        "spot": 2533.0
+        "spot": 2500.0
       },
       {
         "ticker": "INFY",
@@ -101,7 +101,7 @@
         "target_vega": 3785.49,
         "vega_per_lot": 680.0,
         "lots_to_buy": 6,
-        "spot": 1118.1
+        "spot": 1106.0
       },
       {
         "ticker": "INDEX (SELL)",
@@ -109,7 +109,7 @@
         "target_vega": 50000.0,
         "vega_per_lot": 300.0,
         "lots_to_buy": -167,
-        "spot": 25465.2
+        "spot": 25526.0
       }
     ],
     "net_vega": -0.01
@@ -186,7 +186,7 @@
       "2026-12-17",
       "2026-12-18",
       "2026-12-21",
-      "2026-12-22"
+      "2026-12-23"
     ],
     "implied_correlation": [
       -0.0943,
@@ -259,7 +259,7 @@
       0.184,
       0.1634,
       0.1524,
-      0.1334
+      0.1293
     ],
     "realized_correlation": [
       0.5,
@@ -332,7 +332,7 @@
       0.3342,
       0.2631,
       0.2203,
-      0.2128
+      0.2106
     ],
     "correlation_spread": [
       -0.5943,
@@ -405,7 +405,7 @@
       -0.1502,
       -0.0997,
       -0.068,
-      -0.0794
+      -0.0813
     ],
     "cumulative_pnl_unfiltered": [
       -0.089139,
@@ -478,7 +478,7 @@
       -3.010228,
       -3.033332,
       -3.047897,
-      -3.064965
+      -3.0653
     ],
     "cumulative_pnl_filtered": [
       -0.089139,
@@ -551,7 +551,7 @@
       -3.010228,
       -3.033332,
       -3.047897,
-      -3.064965
+      -3.0653
     ],
     "gex_regime": [
       "NEUTRAL",
@@ -697,7 +697,7 @@
       -141008.52,
       -371379.83,
       -294647.45,
-      -213887.52
+      -214559.2
     ],
     "index_iv": [
       0.0567,
@@ -770,7 +770,7 @@
       0.1602,
       0.1556,
       0.1521,
-      0.1387
+      0.138
     ]
   }
 }
